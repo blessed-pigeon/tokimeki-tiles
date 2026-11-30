@@ -1235,8 +1235,8 @@ const PACKS=[
   {id:'middle',n:'Middle',nj:'ミドル',nk:'미들',won:3900,coins:3000,game:15,ours:{inst:1,kpop:3,jpop:5}},
   {id:'hard',n:'Hard',nj:'ハード',nk:'하드',won:6900,coins:4000,game:'half',any:12},
   {id:'master',n:'Master',nj:'マスター',nk:'마스터',won:9900,coins:5000,game:'all',any:'all',best:true},
-  {id:'boost30',n:'Coin boost ×5 · 30 min',nj:'コインブースト×5・30分',nk:'코인 부스트 ×5 · 30분',won:500,boost:30},
-  {id:'boost60',n:'Coin boost ×5 · 1 hour',nj:'コインブースト×5・1時間',nk:'코인 부스트 ×5 · 1시간',won:900,boost:60}];
+  {id:'boost30',n:'Coin boost ×5 · 30 min',nj:'コインブースト×5・30分',nk:'코인 부스트 ×5 · 30분',won:1900,boost:30},
+  {id:'boost60',n:'Coin boost ×5 · 1 hour',nj:'コインブースト×5・1時間',nk:'코인 부스트 ×5 · 1시간',won:2900,boost:60}];
 let boostUntil=store.get('tt-boost')||0;
 const boostOn=()=>Date.now()<boostUntil;
 function boostLeft(){const m=Math.max(0,boostUntil-Date.now()),mm=Math.floor(m/60000),ss=Math.floor(m/1000)%60;return mm+':'+String(ss).padStart(2,'0')}
