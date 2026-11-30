@@ -1221,7 +1221,7 @@ document.getElementById('shuffle').addEventListener('click',()=>{const a=allSong
                       server that confirms each payment before the pack is given. Fill in startLivePayment() then. */
 const PAY={mode:new URLSearchParams(location.search).has('paytest')?'test':'off'};
 const PACKS=[
-  {id:'coins1000',n:'Coin pack',nj:'コインパック',won:1000,coins:1000},
+  {id:'coins1000',n:'Coin pack',nj:'コインパック',won:500,coins:1000},
   {id:'starter',n:'Starter',nj:'スターター',won:2900,coins:1000,game:10},
   {id:'middle',n:'Middle',nj:'ミドル',won:7900,coins:3000,game:15,ours:{inst:1,kpop:3,jpop:5}},
   {id:'hard',n:'Hard',nj:'ハード',won:12900,coins:4000,game:'half',any:12},
