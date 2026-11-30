@@ -202,17 +202,6 @@ h2 small{font-family:var(--f-body);font-size:12px;letter-spacing:.12em;color:var
     <div class="chips" id="chips" role="toolbar" aria-label="Filter by genre"></div>
   </header>
 
-  <section id="sec-packs" class="packs-wrap">
-    <h2 data-i18n="packh">Packs</h2>
-    <p class="note" data-i18n="packnote">Get coins and unlock songs right away. Each pack unlocks songs you don't have yet.</p>
-    <ul class="packs" id="list-packs"></ul>
-  </section>
-  <dialog id="paydlg" aria-labelledby="pdtitle">
-    <h3 id="pdtitle"></h3>
-    <div id="pdbody"></div>
-    <p class="pnote" id="pdnote"></p>
-    <div class="row"><button class="btn" id="pdclose" type="button"></button><button class="btn primary" id="pdpay" type="button"></button></div>
-  </dialog>
 
   <section id="sec-ours" class="ours-wrap">
     <h2 data-i18n="songsh">Songs</h2>
@@ -224,6 +213,17 @@ h2 small{font-family:var(--f-body);font-size:12px;letter-spacing:.12em;color:var
     <div class="genre" id="g-none"><h3 data-i18n="none">Not sorted yet</h3><ol class="songs" id="list-none"></ol></div>
   </section>
 
+  <section id="sec-packs" class="packs-wrap">
+    <h2 data-i18n="packh">Packs</h2>
+    <p class="note" data-i18n="packnote">Get coins and unlock songs right away. Each pack unlocks songs you don't have yet.</p>
+    <ul class="packs" id="list-packs"></ul>
+  </section>
+  <dialog id="paydlg" aria-labelledby="pdtitle">
+    <h3 id="pdtitle"></h3>
+    <div id="pdbody"></div>
+    <p class="pnote" id="pdnote"></p>
+    <div class="row"><button class="btn" id="pdclose" type="button"></button><button class="btn primary" id="pdpay" type="button"></button></div>
+  </dialog>
   <section id="sec-my">
     <h2>Your songs <small>マイソング</small></h2>
     <p class="note">Add audio files from your phone, like songs you've bought or downloaded. The game plays the real track and builds tiles that follow its beat, and the loudest parts become FEVER time. Files stay on this device.</p>
@@ -1225,7 +1225,7 @@ const PACKS=[
   {id:'starter',n:'Starter',nj:'スターター',won:2900,coins:1000,game:10},
   {id:'middle',n:'Middle',nj:'ミドル',won:7900,coins:3000,game:15,ours:{inst:1,kpop:3,jpop:5}},
   {id:'hard',n:'Hard',nj:'ハード',won:12900,coins:4000,game:'half',any:12},
-  {id:'master',n:'Master',nj:'マスター',won:14900,coins:5000,game:'all',any:'all',best:true}];
+  {id:'master',n:'Master',nj:'マスター',won:17900,coins:5000,game:'all',any:'all',best:true}];
 const won=n=>'₩'+n.toLocaleString('en-US');
 const GNAME={jpop:'J-POP',kpop:'K-POP',inst:'Instrumental'};
 function packSongs(p){
