@@ -1222,10 +1222,10 @@ document.getElementById('shuffle').addEventListener('click',()=>{const a=allSong
 const PAY={mode:new URLSearchParams(location.search).has('paytest')?'test':'off'};
 const PACKS=[
   {id:'coins1000',n:'Coin pack',nj:'コインパック',won:500,coins:1000},
-  {id:'starter',n:'Starter',nj:'スターター',won:2900,coins:1000,game:10},
-  {id:'middle',n:'Middle',nj:'ミドル',won:7900,coins:3000,game:15,ours:{inst:1,kpop:3,jpop:5}},
-  {id:'hard',n:'Hard',nj:'ハード',won:12900,coins:4000,game:'half',any:12},
-  {id:'master',n:'Master',nj:'マスター',won:17900,coins:5000,game:'all',any:'all',best:true}];
+  {id:'starter',n:'Starter',nj:'スターター',won:1500,coins:1000,game:10},
+  {id:'middle',n:'Middle',nj:'ミドル',won:3900,coins:3000,game:15,ours:{inst:1,kpop:3,jpop:5}},
+  {id:'hard',n:'Hard',nj:'ハード',won:6900,coins:4000,game:'half',any:12},
+  {id:'master',n:'Master',nj:'マスター',won:9900,coins:5000,game:'all',any:'all',best:true}];
 const won=n=>'₩'+n.toLocaleString('en-US');
 const GNAME={jpop:'J-POP',kpop:'K-POP',inst:'Instrumental'};
 function packSongs(p){
