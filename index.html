@@ -868,7 +868,21 @@ function tap(lane,y,pid){
   if(lane===t.lane&&bottomY(t)>0){hit(t,y,pid);return}
   const p=G.tiles[G.next-1];
   if(p&&lane===p.lane){const pb=bottomY(p); if(y>pb-p.h-12&&y<pb+12) return}
-  if(G.practice){practiceMiss(lane,y);return}
+  if(G.practice){
+    /* practice: if the player skipped a tile, let them hit the tile they are actually tapping,
+       and count the skipped ones as missed, so one miss doesn't turn every later tap into a miss */
+    for(let i=G.next+1;i<Math.min(G.tiles.length,G.next+8);i++){
+      const u=G.tiles[i];if(u.hit) continue;
+      const ub=bottomY(u);if(ub<=0) break;
+      if(u.lane===lane&&(y==null||String(pid).startsWith('k')||(y>ub-u.h-24&&y<ub+24))){
+        let skipped=0;
+        for(let j=G.next;j<i;j++){const w=G.tiles[j];if(!w.hit){w.hit=true;w.missed=true;w.hitT=performance.now();G.lost++;skipped++}}
+        G.next=i;if(skipped) practiceMiss(G.tiles[i-1].lane,bottomY(G.tiles[i-1])-G.tiles[i-1].h/2);
+        hit(u,y,pid);return;
+      }
+    }
+    practiceMiss(lane,y);return;
+  }
   fail({lane,y});
 }
 function hit(t,y,pid,first){
