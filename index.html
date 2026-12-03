@@ -170,58 +170,26 @@ h2 small{font-family:var(--f-body);font-size:12px;letter-spacing:.12em;color:var
 .langs{justify-self:start}
 @media (prefers-reduced-motion: reduce){.song,#score{transition:none}}
 
-/* ===== Concert-night stage theme ===== */
-:root:root:root{
+/* ===== Concert-night stage: only for darker songs while they play (html.stage). The menu keeps the original colors ===== */
+:root:root:root.stage{
   --bg:#0b0a17; --surface:#16142a; --ink:#f3f1ff; --muted:#aba7cc; --line:#2e2a52;
   --accent:#ff4fa3; --accent-2:#3ee6ff; --board:#0a0916; --tile:#f3f1ff; --tile-hit:#2a2650; --gold:#ffd166; --lock:#9b7bff; --lock-ink:#ddd3ff;
   --neon-grad:linear-gradient(135deg,#ff4fa3,#9b7bff); color-scheme:dark}
-body{background:
-  radial-gradient(90% 45% at 50% -8%,rgba(155,123,255,.34),transparent 62%),
-  radial-gradient(55% 35% at 0% 0%,rgba(255,79,163,.26),transparent 70%),
-  radial-gradient(55% 35% at 100% 0%,rgba(62,230,255,.18),transparent 70%),
-  #0b0a17}
-.logo .jp{color:#ff4fa3;text-shadow:0 0 22px rgba(255,79,163,.55)}
-.logo .en{color:#3ee6ff;text-shadow:0 0 16px rgba(62,230,255,.5)}
-.tag{color:var(--muted)}
-.seg{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04)}
-.seg input:checked+label{background:var(--neon-grad);color:#fff}
-.btn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04)}
-.btn.primary{background:var(--neon-grad);border-color:transparent;box-shadow:0 6px 22px rgba(255,79,163,.35)}
-#practice[aria-pressed="true"]{background:var(--neon-grad);color:#fff;border-color:transparent}
-.chip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
-.chip[aria-pressed="true"]{background:var(--neon-grad);border-color:transparent}
-.genre h3,.ghead{color:#3ee6ff;text-shadow:0 0 12px rgba(62,230,255,.45);letter-spacing:.12em}
-.genre h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(62,230,255,.5),transparent);align-self:center}
-h2{text-shadow:0 0 14px rgba(255,79,163,.35)}
-.song{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:16px;transition:transform .12s,border-color .2s,box-shadow .2s}
-.song:hover{border-color:rgba(255,79,163,.55);box-shadow:0 0 0 1px rgba(255,79,163,.25),0 8px 26px rgba(255,79,163,.18)}
-.song.ours,.song.locked.ours{grid-template-columns:108px minmax(0,1fr) auto;min-height:108px;border:1px solid rgba(255,79,163,.28)}
-.song.ours .obi{margin:8px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.55)}
-.song.locked{background:linear-gradient(180deg,rgba(155,123,255,.10),rgba(155,123,255,.04)),var(--surface);border-color:rgba(155,123,255,.28)}
-.song.locked .obi{filter:saturate(.55) brightness(.75)}
-.info .tl{font-size:12.5px;color:#d4cef7;font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.go i{border-left-color:#ff4fa3;filter:drop-shadow(0 0 6px rgba(255,79,163,.7))}
-.total{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
-.card{background:linear-gradient(180deg,#1d1838,#120f26);border:1px solid rgba(255,79,163,.4);box-shadow:0 0 40px rgba(255,79,163,.22),0 18px 50px rgba(0,0,0,.6)}
-.card h3{color:#ff4fa3;text-shadow:0 0 18px rgba(255,79,163,.6)}
-.card .rs{color:#3ee6ff;text-shadow:0 0 16px rgba(62,230,255,.45)}
-#score{color:#ff4fa3;text-shadow:0 0 18px rgba(255,79,163,.6)}
-#fever{background:var(--neon-grad);box-shadow:0 0 18px rgba(255,79,163,.6)}
-.hud button{background:rgba(22,20,42,.8);border-color:rgba(255,255,255,.18)}
-.pack{background:linear-gradient(180deg,rgba(155,123,255,.14),rgba(155,123,255,.05)),var(--surface)}
-
-/* bright songs switch the game screen back to the original light look */
-:root:root:root.day{
-  --bg:#f1f2f8; --surface:#ffffff; --ink:#1a1c34; --muted:#5b5f7d; --line:#dcdeeb;
-  --accent:#e2306f; --accent-2:#2477d6; --board:#fafaff; --tile:#1a1c34; --tile-hit:#d8dbec; --gold:#f2a900; --lock:#8b7cf6; --lock-ink:#5646c9; color-scheme:light}
-html.day #score{color:var(--accent);text-shadow:none}
-html.day .hud button{background:var(--surface);border-color:var(--line)}
-html.day .card{background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 50px rgba(10,12,40,.22)}
-html.day .card h3{color:var(--accent);text-shadow:none}
-html.day .card .rs{color:var(--ink);text-shadow:none}
-html.day .card .btn{border-color:var(--ink);background:transparent;color:var(--ink)}
-html.day .card .btn.primary{background:var(--neon-grad);border-color:transparent;color:#fff}
-.byline{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#3ee6ff;text-transform:uppercase}
+html.stage body{background:#0b0a17}
+html.stage .btn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04)}
+html.stage .btn.primary{background:var(--neon-grad);border-color:transparent;box-shadow:0 6px 22px rgba(255,79,163,.35)}
+html.stage .card{background:linear-gradient(180deg,#1d1838,#120f26);border:1px solid rgba(255,79,163,.4);box-shadow:0 0 40px rgba(255,79,163,.22),0 18px 50px rgba(0,0,0,.6)}
+html.stage .card h3{color:#ff4fa3;text-shadow:0 0 18px rgba(255,79,163,.6)}
+html.stage .card .rs{color:#3ee6ff;text-shadow:0 0 16px rgba(62,230,255,.45)}
+html.stage #score{color:#ff4fa3;text-shadow:0 0 18px rgba(255,79,163,.6)}
+html.stage #fever{background:var(--neon-grad);box-shadow:0 0 18px rgba(255,79,163,.6)}
+html.stage .hud button{background:rgba(22,20,42,.8);border-color:rgba(255,255,255,.18)}
+/* song list layout: bigger album art, artist name and a one-line intro (original colors) */
+.song{border-radius:16px}
+.song.ours,.song.locked.ours{grid-template-columns:108px minmax(0,1fr) auto;min-height:108px}
+.song.ours .obi{margin:8px;border-radius:12px;box-shadow:0 4px 12px rgba(10,12,40,.18)}
+.info .tl{font-size:12.5px;color:var(--muted);font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.byline{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--accent-2);text-transform:uppercase}
 #sharecard{width:100%;justify-content:center}
 #sharemsg{font-size:12.5px;color:var(--muted);min-height:1em;margin:0}
 </style>
@@ -520,7 +488,7 @@ const SONG_MOOD={'포효 (Roar)':'dark','錆びた剣とマーマレード':'dar
 const moodCache={};
 function coverMood(src){return new Promise(r=>{const i=new Image();i.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');x.drawImage(i,0,0,8,8);const d=x.getImageData(0,0,8,8).data;let L=0;for(let k=0;k<d.length;k+=4)L+=.299*d[k]+.587*d[k+1]+.114*d[k+2];r(L/64<80?'dark':'light')}catch(e){r('dark')}};i.onerror=()=>r('dark');i.src=src})}
 async function moodOf(s){if(!s.builtin||!s.cover) return 'dark';if(SONG_MOOD[s.t]) return SONG_MOOD[s.t];if(!moodCache[s.t]) moodCache[s.t]=await coverMood(s.cover);return moodCache[s.t]}
-function setStage(m){document.documentElement.classList.toggle('day',m==='light');readTokens()}
+function setStage(m){document.documentElement.classList.toggle('stage',m==='dark');readTokens()}
 /* one-line song intros, shown under each title and on the share card: [English, 日本語, 한국어] */
 const SONG_INFO={
  '二度目の青春':['A second spring of youth, starting again','もう一度の青春、ここから','다시 찾아온 두 번째 청춘'],
@@ -1338,7 +1306,7 @@ document.addEventListener('visibilitychange',()=>{
     if(G.state==='run') G.state='paused';
   }
 });
-function toMenu(){runId++;setStage('dark');const last=G&&G.song;if(G) G.holds.forEach(h=>releaseVoice(h.v));stopTrack(.2);game.hidden=true;result.hidden=true;loadingEl.hidden=true;menu.hidden=false;G=null;cancelAnimationFrame(raf);renderMenu();if(last){const b=[...document.querySelectorAll('button.song')].find(x=>x.getAttribute('aria-label')==='Play '+last.t);if(b)b.focus({preventScroll:false})}}
+function toMenu(){runId++;setStage('menu');const last=G&&G.song;if(G) G.holds.forEach(h=>releaseVoice(h.v));stopTrack(.2);game.hidden=true;result.hidden=true;loadingEl.hidden=true;menu.hidden=false;G=null;cancelAnimationFrame(raf);renderMenu();if(last){const b=[...document.querySelectorAll('button.song')].find(x=>x.getAttribute('aria-label')==='Play '+last.t);if(b)b.focus({preventScroll:false})}}
 document.getElementById('back').addEventListener('click',toMenu);
 document.getElementById('tosongs').addEventListener('click',toMenu);
 document.getElementById('retry').addEventListener('click',()=>startSong(G.song));
