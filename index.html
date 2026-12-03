@@ -169,6 +169,48 @@ h2 small{font-family:var(--f-body);font-size:12px;letter-spacing:.12em;color:var
 .svrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#svmsg{font-size:13px;color:var(--muted)}
 .langs{justify-self:start}
 @media (prefers-reduced-motion: reduce){.song,#score{transition:none}}
+
+/* ===== Concert-night stage theme ===== */
+:root:root:root{
+  --bg:#0b0a17; --surface:#16142a; --ink:#f3f1ff; --muted:#aba7cc; --line:#2e2a52;
+  --accent:#ff4fa3; --accent-2:#3ee6ff; --board:#0a0916; --tile:#f3f1ff; --tile-hit:#2a2650; --gold:#ffd166; --lock:#9b7bff; --lock-ink:#ddd3ff;
+  --neon-grad:linear-gradient(135deg,#ff4fa3,#9b7bff); color-scheme:dark}
+body{background:
+  radial-gradient(90% 45% at 50% -8%,rgba(155,123,255,.34),transparent 62%),
+  radial-gradient(55% 35% at 0% 0%,rgba(255,79,163,.26),transparent 70%),
+  radial-gradient(55% 35% at 100% 0%,rgba(62,230,255,.18),transparent 70%),
+  #0b0a17}
+.logo .jp{color:#ff4fa3;text-shadow:0 0 22px rgba(255,79,163,.55)}
+.logo .en{color:#3ee6ff;text-shadow:0 0 16px rgba(62,230,255,.5)}
+.tag{color:var(--muted)}
+.seg{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04)}
+.seg input:checked+label{background:var(--neon-grad);color:#fff}
+.btn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04)}
+.btn.primary{background:var(--neon-grad);border-color:transparent;box-shadow:0 6px 22px rgba(255,79,163,.35)}
+#practice[aria-pressed="true"]{background:var(--neon-grad);color:#fff;border-color:transparent}
+.chip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
+.chip[aria-pressed="true"]{background:var(--neon-grad);border-color:transparent}
+.genre h3,.ghead{color:#3ee6ff;text-shadow:0 0 12px rgba(62,230,255,.45);letter-spacing:.12em}
+.genre h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(62,230,255,.5),transparent);align-self:center}
+h2{text-shadow:0 0 14px rgba(255,79,163,.35)}
+.song{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:16px;transition:transform .12s,border-color .2s,box-shadow .2s}
+.song:hover{border-color:rgba(255,79,163,.55);box-shadow:0 0 0 1px rgba(255,79,163,.25),0 8px 26px rgba(255,79,163,.18)}
+.song.ours,.song.locked.ours{grid-template-columns:108px minmax(0,1fr) auto;min-height:108px;border:1px solid rgba(255,79,163,.28)}
+.song.ours .obi{margin:8px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+.song.locked{background:linear-gradient(180deg,rgba(155,123,255,.10),rgba(155,123,255,.04)),var(--surface);border-color:rgba(155,123,255,.28)}
+.song.locked .obi{filter:saturate(.55) brightness(.75)}
+.info .tl{font-size:12.5px;color:#d4cef7;font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.go i{border-left-color:#ff4fa3;filter:drop-shadow(0 0 6px rgba(255,79,163,.7))}
+.total{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
+.card{background:linear-gradient(180deg,#1d1838,#120f26);border:1px solid rgba(255,79,163,.4);box-shadow:0 0 40px rgba(255,79,163,.22),0 18px 50px rgba(0,0,0,.6)}
+.card h3{color:#ff4fa3;text-shadow:0 0 18px rgba(255,79,163,.6)}
+.card .rs{color:#3ee6ff;text-shadow:0 0 16px rgba(62,230,255,.45)}
+#score{color:#ff4fa3;text-shadow:0 0 18px rgba(255,79,163,.6)}
+#fever{background:var(--neon-grad);box-shadow:0 0 18px rgba(255,79,163,.6)}
+.hud button{background:rgba(22,20,42,.8);border-color:rgba(255,255,255,.18)}
+.pack{background:linear-gradient(180deg,rgba(155,123,255,.14),rgba(155,123,255,.05)),var(--surface)}
+#sharecard{width:100%;justify-content:center}
+#sharemsg{font-size:12.5px;color:var(--muted);min-height:1em;margin:0}
 </style>
 
 <main id="menu">
@@ -295,6 +337,8 @@ h2 small{font-family:var(--f-body);font-size:12px;letter-spacing:.12em;color:var
         <button class="btn" id="nextsong" type="button" data-i18n="next">Next song</button>
         <button class="btn" id="tosongs" type="button" data-i18n="tosongs">Songs</button>
       </div>
+      <button class="btn primary" id="sharecard" type="button" data-i18n="sharecard">📸 Share my score card</button>
+      <p id="sharemsg" aria-live="polite"></p>
       <a class="fb" href="https://www.threads.com/@blessed_pigeon" target="_blank" rel="noopener" data-i18n="resfb">💬 How was it? Tell us on Threads!</a>
     </div>
   </div>
@@ -457,6 +501,38 @@ const OUR_GENRE={'포효 (Roar)':'kpop','나의 필름':'kpop','Innocent Face':'
 /* free songs: everything listed up to ZERO GRAVITY CODE. Every other song is locked: [level, price]. Higher levels have denser, faster tiles */
 const OUR_LOCK={'포효 (Roar)':[2,200],'나의 필름':[1,100],'Innocent Face':[1,100],'내일의 나':[1,100],'Light Up':[2,200],'Slow Motion':[3,300],'Last Christmas':[3,300],'Melting Icicle':[2,200],'forefore':[3,300],'Whenever I Call Your Name':[3,300],'Snowy Night Road':[3,300],'lyric':[3,300],'Soda Pop Summer':[1,100],'Marshmallow':[1,100],'ポケットの中の小さなもの':[1,100],'고백 리허설':[1,100],'버스 정류장':[1,100],'폰 내려놔':[2,200],'Candy Cloud Hop':[2,200],'podland':[2,200],'Last night':[3,300],'錆びた剣とマーマレード':[3,300],'灯篭ステップ':[3,300]};
 const LV_GAP=[1,.85,.75,.65],LV_SPEED=[1,1.1,1.2,1.3];
+/* one-line song intros, shown under each title and on the share card: [English, 日本語, 한국어] */
+const SONG_INFO={
+ '二度目の青春':['A second spring of youth, starting again','もう一度の青春、ここから','다시 찾아온 두 번째 청춘'],
+ 'もしもし':['A "hello?" on the phone that makes your heart race','電話越しの「もしもし」にときめいて','전화 너머 "여보세요"에 두근두근'],
+ '笑顔':['The smile that keeps you going','あなたの笑顔が力になる','그 미소 하나로 힘이 나'],
+ 'スタート!':['Ready, set — a brand-new start','よーい、スタート！新しい一歩','준비, 시작! 새로운 출발'],
+ 'podland':['A bouncy little trip to a planet of sound','音の星へ、ぴょんぴょん小旅行','통통 튀는 소리 행성 여행'],
+ 'Soda Pop Summer':['Fizzy, sunny summer vibes','シュワっと弾ける夏の空気','톡 쏘는 탄산 같은 여름'],
+ 'ZERO GRAVITY CODE':['Floating free in a digital sky','無重力のデジタルな空へ','무중력 디지털 하늘을 둥둥'],
+ '灯篭ステップ':['Dancing between glowing lanterns','灯篭の光の中でステップ','등불 사이를 걷는 발걸음'],
+ '錆びた剣とマーマレード':['A rusty sword, a sweet jam, a big adventure','錆びた剣と甘いマーマレードの冒険','녹슨 검과 달콤한 마멀레이드의 모험'],
+ 'ポケットの中の小さなもの':['The little treasures you keep in your pocket','ポケットにしまった小さな宝物','주머니 속 작은 보물'],
+ 'Marshmallow':['Soft, sweet, a little sticky feeling','ふわふわ甘いマシュマロみたいな気持ち','마시멜로처럼 말랑달콤한 마음'],
+ '버스 정류장':['Waiting at the bus stop for someone','バス停で誰かを待つ時間','버스 정류장에서 누군가를 기다리며'],
+ 'Candy Cloud Hop':['Hopping across candy-colored clouds','キャンディ色の雲をぴょんぴょん','사탕빛 구름 위를 깡충깡충'],
+ '폰 내려놔':['Put the phone down and look at me!','スマホ置いて、こっち見て！','폰 내려놓고 나 좀 봐!'],
+ 'Last night':['The night we said goodbye','さよならを言った夜','우리가 헤어진 그날 밤'],
+ '고백 리허설':['Practicing a confession, again and again','告白の練習、何度でも','고백, 몇 번이고 연습 중'],
+ 'Melting Icicle':['When the ice melts, spring comes','つららが溶けたら、春が来る','고드름이 녹으면 봄이 와요'],
+ 'forefore':['A gentle tune that goes on and on','ずっと続く、やさしいメロディ','끝없이 이어지는 다정한 멜로디'],
+ 'Whenever I Call Your Name':['Every time I call your name','あなたの名前を呼ぶたびに','네 이름을 부를 때마다'],
+ 'Snowy Night Road':['Walking home on a snowy night','雪の夜道を歩いて帰る','눈 내리는 밤길을 걸으며'],
+ 'lyric':['A melody that sings without words','言葉のいらないメロディ','가사 없이도 노래하는 멜로디'],
+ '내일의 나':['Running toward the me of tomorrow','明日の自分に向かって走る','내일의 나를 향해 달려'],
+ 'Slow Motion':['When time slows down around you','君といると時間がスローになる','너와 있으면 시간이 느려져'],
+ 'Light Up':['Lights up — this is our stage','ライトをつけて、僕らのステージ','불을 켜, 우리의 무대야'],
+ 'Last Christmas':['Snow, lights and a Christmas memory','雪と灯りとクリスマスの思い出','눈과 불빛, 크리스마스의 기억'],
+ 'Innocent Face':['She acts innocent — he knows better','知らないふりの君に、今日も負ける','순진한 척하는 너에게 오늘도 져'],
+ '포효 (Roar)':['Let your inner tiger roar','心の虎よ、吼えろ','내 안의 호랑이, 포효해'],
+ '나의 필름':['Memories playing like an old film','フィルムのように流れる思い出','필름처럼 흐르는 나의 기억']
+};
+const songLine=s=>{const i=SONG_INFO[s.t];return i?L(i[0],i[1],i[2]):''};
 const OURS=[...(window.OUR_SONGS||[]),...FILE_SONGS].map((o,i)=>({id:'ours-'+o.t,genre:OUR_GENRE[o.t]||'none',lvl:(OUR_LOCK[o.t]||[0])[0],shop:!!OUR_LOCK[o.t],price:(OUR_LOCK[o.t]||[0,0])[1],t:o.t,j:'Songs',dur:o.dur,size:o.b64?Math.round(o.b64.length*3/4):0,mine:true,builtin:true,cover:o.cover,b64:o.b64,src:o.src,oc:'var(--o'+(i%6+1)+')',
   get blob(){if(!this._blob){const bin=atob(this.b64),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);this._blob=new Blob([u],{type:'audio/mpeg'})}return this._blob}}));
 
@@ -519,8 +595,8 @@ function addFiles(list){
 
 /* ---------- menu ---------- */
 /* ---------- language: English / 日本語 ---------- */
-const I18N_KO={"b1": "아래부터 차례로 타일을 탭하세요. 빈 곳은 누르지 마세요.", "b2": "<b>TAP LINE</b>에서 탭: PERFECT ×3, GREAT ×2, GOOD ×1.", "b3": "긴 타일은 <b>꾹 누르고</b>, <b>★ 타일</b>도 노려 보세요. <b>FEVER</b>(후렴)와 빠른 속도는 점수가 더 높아요.", "b4": "<b>곡을 클리어</b>하면 코인을 받아 다음 곡을 열 수 있어요.", "b5": "빠른 속도일수록 코인이 더 많아요: <b>Slow ×0.5 · Normal ×1 · Fast ×1.5 · Extreme ×2 · Turbo ×3</b>.", "shuffle": "셔플", "tilecolors": "타일 색", "songsh": "노래", "songsnote": "이 게임을 위해 만든 노래예요. 실제 음원이 나오고 타일이 그 박자에 맞춰 내려와요. <b>FREE</b> 곡을 클리어해서 코인을 모으고 나머지 곡을 열어 보세요. 잠긴 곡은 더 어려워요: 레벨 1~3은 타일이 더 많고 빨라요.", "inst": "연주곡", "none": "미분류", "gameh": "게임 곡", "gamenote": "게임이 직접 만든 가사 없는 연주곡이에요. 모두 200코인 이상이에요. Hyper rush 곡은 약 200BPM이에요.", "foot": "초등학교 3학년 아들이 만든 게임에, 엄마가 만든 노래를 넣었어요 🎵", "footfb": "💬 해 보셨나요? Threads에 소감을 남겨 주세요!", "resfb": "💬 어땠어요? Threads에 알려 주세요!", "ld1": "리듬 분석 중…", "ld2": "곡의 박자를 찾고 있어요", "st1": "타일", "st2": "최대 콤보", "st3": "롱 성공", "st4": "★ 타일", "retry": "다시 하기", "next": "다음 곡", "tosongs": "곡 목록", "svsum": "세이브 코드: 코인과 곡을 다른 링크나 기기로 옮기기", "svhelp": "여기서 세이브 코드를 복사한 뒤, 다른 링크나 기기의 게임에 붙여 넣고 ‘불러오기’를 탭하세요.", "svcopy": "내 세이브 코드 복사", "svload": "이 코드 불러오기", "packh": "팩", "packnote": "코인을 받고 바로 곡을 열 수 있어요. 아직 없는 곡부터 열려요.", "practice": "연습 모드", "b6": "<b>연습 모드</b>: 틀려도 곡이 멈추지 않아요. 코인과 별은 받지 않아요."};
-const I18N_JA={"b1": "下から順にタイルをタップ。何もない所は触らないでね。", "b2": "<b>TAP LINE</b>でタップ：PERFECT ×3、GREAT ×2、GOOD ×1。", "b3": "長いタイルは<b>長押し</b>、<b>★タイル</b>も狙おう。<b>FEVER</b>（サビ）と速いスピードは高得点。", "b4": "<b>曲をクリア</b>するとコインがもらえて、次の曲を解放できます。", "b5": "速いスピードほどコインが多い：<b>Slow ×0.5 · Normal ×1 · Fast ×1.5 · Extreme ×2 · Turbo ×3</b>。", "shuffle": "シャッフル", "tilecolors": "タイルの色", "songsh": "ソング", "songsnote": "このゲームのために作った曲です。本物の曲が流れて、タイルがそのリズムに合わせて降ってきます。<b>FREE</b>の曲をクリアしてコインを集め、ほかの曲を解放しよう。ロック中の曲は難しめ：レベル1〜3でタイルが多く、速くなります。", "inst": "インスト", "none": "未分類", "gameh": "ゲーム曲", "gamenote": "ゲームが自動で作った、歌のないインスト曲です。どれも200コイン以上。Hyper rushの曲は約200BPMです。", "foot": "小学3年生が作ったゲームに、ママが作った歌を入れました 🎵", "footfb": "💬 遊んでみた？Threadsで感想を教えてね！", "resfb": "💬 どうだった？Threadsで教えてね！", "ld1": "リズムを解析中…", "ld2": "曲のビートを探しています", "st1": "タイル", "st2": "最大コンボ", "st3": "ロング成功", "st4": "★タイル", "retry": "もう一度", "next": "次の曲", "tosongs": "曲一覧", "svsum": "セーブコード：コインと曲をほかのリンクや端末に移す", "svhelp": "ここでセーブコードをコピーして、ほかのリンクや端末のゲームに貼り付けて「読み込む」をタップしてください。", "svcopy": "セーブコードをコピー", "svload": "このコードを読み込む", "practice": "練習モード", "b6": "<b>練習モード</b>：ミスしても曲は止まりません。コインと星はもらえません。", "packh": "パック", "packnote": "コインをもらって、すぐに曲を解放できます。まだ持っていない曲から解放されます。"};
+const I18N_KO={"b1": "아래부터 차례로 타일을 탭하세요. 빈 곳은 누르지 마세요.", "b2": "<b>TAP LINE</b>에서 탭: PERFECT ×3, GREAT ×2, GOOD ×1.", "b3": "긴 타일은 <b>꾹 누르고</b>, <b>★ 타일</b>도 노려 보세요. <b>FEVER</b>(후렴)와 빠른 속도는 점수가 더 높아요.", "b4": "<b>곡을 클리어</b>하면 코인을 받아 다음 곡을 열 수 있어요.", "b5": "빠른 속도일수록 코인이 더 많아요: <b>Slow ×0.5 · Normal ×1 · Fast ×1.5 · Extreme ×2 · Turbo ×3</b>.", "shuffle": "셔플", "tilecolors": "타일 색", "songsh": "노래", "songsnote": "이 게임을 위해 만든 노래예요. 실제 음원이 나오고 타일이 그 박자에 맞춰 내려와요. <b>FREE</b> 곡을 클리어해서 코인을 모으고 나머지 곡을 열어 보세요. 잠긴 곡은 더 어려워요: 레벨 1~3은 타일이 더 많고 빨라요.", "inst": "연주곡", "none": "미분류", "gameh": "게임 곡", "gamenote": "게임이 직접 만든 가사 없는 연주곡이에요. 모두 200코인 이상이에요. Hyper rush 곡은 약 200BPM이에요.", "foot": "초등학교 3학년 아들이 만든 게임에, 엄마가 만든 노래를 넣었어요 🎵", "footfb": "💬 해 보셨나요? Threads에 소감을 남겨 주세요!", "resfb": "💬 어땠어요? Threads에 알려 주세요!", "ld1": "리듬 분석 중…", "ld2": "곡의 박자를 찾고 있어요", "st1": "타일", "st2": "최대 콤보", "st3": "롱 성공", "st4": "★ 타일", "retry": "다시 하기", "next": "다음 곡", "tosongs": "곡 목록", "svsum": "세이브 코드: 코인과 곡을 다른 링크나 기기로 옮기기", "svhelp": "여기서 세이브 코드를 복사한 뒤, 다른 링크나 기기의 게임에 붙여 넣고 ‘불러오기’를 탭하세요.", "svcopy": "내 세이브 코드 복사", "svload": "이 코드 불러오기", "packh": "팩", "packnote": "코인을 받고 바로 곡을 열 수 있어요. 아직 없는 곡부터 열려요.", "practice": "연습 모드", "sharecard": "📸 점수 카드 공유하기", "b6": "<b>연습 모드</b>: 틀려도 곡이 멈추지 않아요. 코인과 별은 받지 않아요."};
+const I18N_JA={"b1": "下から順にタイルをタップ。何もない所は触らないでね。", "b2": "<b>TAP LINE</b>でタップ：PERFECT ×3、GREAT ×2、GOOD ×1。", "b3": "長いタイルは<b>長押し</b>、<b>★タイル</b>も狙おう。<b>FEVER</b>（サビ）と速いスピードは高得点。", "b4": "<b>曲をクリア</b>するとコインがもらえて、次の曲を解放できます。", "b5": "速いスピードほどコインが多い：<b>Slow ×0.5 · Normal ×1 · Fast ×1.5 · Extreme ×2 · Turbo ×3</b>。", "shuffle": "シャッフル", "tilecolors": "タイルの色", "songsh": "ソング", "songsnote": "このゲームのために作った曲です。本物の曲が流れて、タイルがそのリズムに合わせて降ってきます。<b>FREE</b>の曲をクリアしてコインを集め、ほかの曲を解放しよう。ロック中の曲は難しめ：レベル1〜3でタイルが多く、速くなります。", "inst": "インスト", "none": "未分類", "gameh": "ゲーム曲", "gamenote": "ゲームが自動で作った、歌のないインスト曲です。どれも200コイン以上。Hyper rushの曲は約200BPMです。", "foot": "小学3年生が作ったゲームに、ママが作った歌を入れました 🎵", "footfb": "💬 遊んでみた？Threadsで感想を教えてね！", "resfb": "💬 どうだった？Threadsで教えてね！", "ld1": "リズムを解析中…", "ld2": "曲のビートを探しています", "st1": "タイル", "st2": "最大コンボ", "st3": "ロング成功", "st4": "★タイル", "retry": "もう一度", "next": "次の曲", "tosongs": "曲一覧", "svsum": "セーブコード：コインと曲をほかのリンクや端末に移す", "svhelp": "ここでセーブコードをコピーして、ほかのリンクや端末のゲームに貼り付けて「読み込む」をタップしてください。", "svcopy": "セーブコードをコピー", "svload": "このコードを読み込む", "sharecard": "📸 スコアカードをシェア", "practice": "練習モード", "b6": "<b>練習モード</b>：ミスしても曲は止まりません。コインと星はもらえません。", "packh": "パック", "packnote": "コインをもらって、すぐに曲を解放できます。まだ持っていない曲から解放されます。"};
 const I18N_EN={};
 let LANG=store.get('tt-lang')||(()=>{const n=(navigator.language||'').toLowerCase();return n.startsWith('ja')?'ja':n.startsWith('ko')?'ko':'en'})();
 const L=(en,ja,ko)=>LANG==='ja'?ja:LANG==='ko'?(ko!=null?ko:en):en;
@@ -557,6 +633,7 @@ function shopRow(s){
   const obi=document.createElement('div');obi.className='obi';if(s.cover)obi.style.backgroundImage=`url(${s.cover})`;obi.append(Object.assign(document.createElement('span'),{textContent:s.j}));
   const info=document.createElement('div');info.className='info';
   info.append(Object.assign(document.createElement('div'),{className:'t',textContent:s.t}),
+    ...(s.builtin&&songLine(s)?[Object.assign(document.createElement('div'),{className:'tl',textContent:songLine(s)})]:[]),
     Object.assign(document.createElement('div'),{className:'j',textContent:s.builtin?L(`🔒 Level ${s.lvl} `,`🔒 レベル${s.lvl} `,`🔒 레벨 ${s.lvl} `)+'★'.repeat(s.lvl):`${L(STYLES[s.style].name,STYLE_JA[s.style],STYLE_KO[s.style])} · ${s.key}`}),
     Object.assign(document.createElement('div'),{className:'m',textContent:s.builtin?fmtTime(s.dur)+L(' · real track',' · 本物の曲',' · 실제 음원'):metaFor(s)}));
   const wrap=document.createElement('div');wrap.className='buywrap';
@@ -594,7 +671,8 @@ function row(s){
   rs.setAttribute('aria-label',`${n} of 3 stars`);rs.append('★'.repeat(n),Object.assign(document.createElement('span'),{textContent:'★'.repeat(3-n)}));
   m.append(rs);
   if(best) m.append(Object.assign(document.createElement('span'),{className:'best',textContent:L(`Best ${best.score}`,`ベスト ${best.score}`,`최고 ${best.score}`)}));
-  info.append(t,j,m);
+  const tlx=s.builtin?songLine(s):'';
+  if(tlx) info.append(t,Object.assign(document.createElement('div'),{className:'tl',textContent:tlx}),j,m); else info.append(t,j,m);
   const go=document.createElement('div'); go.className='go'; go.append(document.createElement('i'));
   b.append(obi,info,go); b.setAttribute('aria-label',`Play ${s.t}`);
   b.addEventListener('click',()=>startSong(s));
@@ -758,8 +836,8 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',readToken
 new MutationObserver(readTokens).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE=matchMedia('(hover: hover) and (pointer: fine)').matches;
-let skin=store.get('tt-skin')||'rainbow';
-(document.getElementById('sk-'+skin)||document.getElementById('sk-rainbow')).checked=true;
+let skin=store.get('tt-skin')||'neon';
+(document.getElementById('sk-'+skin)||document.getElementById('sk-neon')||document.getElementById('sk-rainbow')).checked=true;
 document.querySelectorAll('input[name=skin]').forEach(r=>r.addEventListener('change',()=>{skin=r.value;store.set('tt-skin',skin)}));
 /* tile color for tile i at time now; colors keep shifting while you play */
 function tileColor(t,i,now){
@@ -967,6 +1045,7 @@ function showResult(won){
     document.getElementById('rjudge').textContent=L(`MISSED TILES ${G.lost} · WRONG TAPS ${G.misses-G.lost}`,`見逃し ${G.lost} · おしまちがい ${G.misses-G.lost}`,`놓친 타일 ${G.lost} · 잘못 탭 ${G.misses-G.lost}`)+` · PERFECT ${G.jc.perfect||0} · GREAT ${G.jc.great||0} · GOOD ${G.jc.good||0}`;
     ce0.hidden=true;
     document.getElementById('rsub').textContent=s.t+L(' · practice run, no stars or coins saved',' · 練習なので星とコインは保存されません',' · 연습이라 별과 코인은 저장되지 않아요')+(G.misses===0?L(' · no misses, ready for a real run!',' · ノーミス！本番に挑戦しよう！',' · 노미스! 이제 실전에 도전!'):'');
+    lastCard={s,score:G.score,stars:0,won:false,practice:true,combo:G.maxCombo,tiles:`${n-G.lost}/${n}`,bonus:G.bonus};document.getElementById('sharemsg').textContent='';
     feverEl.hidden=true;result.hidden=false;return;
   }
   ce0.hidden=false;
@@ -993,6 +1072,7 @@ function showResult(won){
   else ce.append(L('Clear the whole song to earn coins','曲を最後までクリアするとコインがもらえます','곡을 끝까지 클리어하면 코인을 받아요'));
   ce.setAttribute('aria-label',`You earned ${earned} coins. You have ${coins} coins.`);
   document.getElementById('rsub').textContent=s.t+(G.bonus>1?L(` · speed bonus ×${G.bonus}`,` · スピードボーナス×${G.bonus}`,` · 스피드 보너스 ×${G.bonus}`):'')+(isNew?L(' · new best!',' · ベスト更新！',' · 최고 기록!'):L(` · best ${best.score}`,` · ベスト ${best.score}`,` · 최고 ${best.score}`));
+  lastCard={s,score:G.score,stars:st,won,practice:false,combo:G.maxCombo,tiles:`${G.next}/${n}`,bonus:G.bonus,isNew};document.getElementById('sharemsg').textContent='';
   feverEl.hidden=true;
   result.hidden=false;
 }
@@ -1325,6 +1405,52 @@ document.getElementById('pdclose').addEventListener('click',()=>dlg.close?dlg.cl
 document.getElementById('pdpay').addEventListener('click',()=>{const p=curPack;if(!p) return;
   if(PAY.mode==='test'){const n=grantPack(p,'test-'+Date.now());const note=document.getElementById('pdnote');note.textContent=p.boost?L(`Done! ×5 coins for ${boostLeft()} (test, no charge).`,`完了！コイン×5 残り${boostLeft()}（テスト・無料）。`,`완료! 코인 ×5, ${boostLeft()} 남음 (테스트, 무료).`):L(`Done! +${p.coins.toLocaleString()} coins and ${n} songs unlocked (test, no charge).`,`完了！+${p.coins.toLocaleString()}コイン、${n}曲を解放しました（テスト・無料）。`,`완료! +코인 ${p.coins.toLocaleString()}개, ${n}곡 잠금 해제 (테스트, 무료).`);document.getElementById('pdpay').disabled=true}
   else if(PAY.mode==='live') startLivePayment(p)});
+
+/* ---------- share card: a 1080×1920 image of the result, for Stories / TikTok / Threads ---------- */
+const GAME_URL='https://blessed-pigeon.github.io/tokimeki-tiles/';
+let lastCard=null;
+function cardRR(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function fitFont(x,text,max,size,fam,weight){do{x.font=`${weight||''} ${size}px ${fam}`;size-=2}while(x.measureText(text).width>max&&size>20)}
+async function makeCard(d){
+  try{await Promise.all(['64px "Dela Gothic One"','140px "DotGothic16"','800 60px "M PLUS Rounded 1c"'].map(f=>document.fonts.load(f)))}catch(e){}
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#21154a');g.addColorStop(.5,'#0b0a17');g.addColorStop(1,'#170b2b');x.fillStyle=g;x.fillRect(0,0,W,H);
+  [[160,'rgba(255,79,163,.42)'],[920,'rgba(62,230,255,.30)'],[540,'rgba(155,123,255,.38)']].forEach(([cx,col])=>{const r=x.createRadialGradient(cx,-40,0,cx,-40,1100);r.addColorStop(0,col);r.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=r;x.fillRect(0,0,W,H)});
+  x.textAlign='center';
+  x.shadowColor='rgba(255,79,163,.8)';x.shadowBlur=30;x.fillStyle='#ff4fa3';x.font='76px "Dela Gothic One",sans-serif';x.fillText('ときめき TILES',W/2,190);
+  const S=740,cx=(W-S)/2,cy=270;
+  let img=null;if(d.s.cover) img=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=d.s.cover});
+  x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=50;cardRR(x,cx,cy,S,S,44);x.fillStyle='#16142a';x.fill();x.shadowBlur=0;
+  x.save();cardRR(x,cx,cy,S,S,44);x.clip();
+  if(img) x.drawImage(img,cx,cy,S,S);
+  else{const gg=x.createLinearGradient(cx,cy,cx+S,cy+S);gg.addColorStop(0,'#ff4fa3');gg.addColorStop(.5,'#9b7bff');gg.addColorStop(1,'#3ee6ff');x.fillStyle=gg;x.fillRect(cx,cy,S,S);x.fillStyle='rgba(255,255,255,.9)';x.font='300px "Dela Gothic One",sans-serif';x.fillText('♪',W/2,cy+S/2+110)}
+  x.restore();
+  x.shadowColor='rgba(255,79,163,.9)';x.shadowBlur=26;x.lineWidth=6;x.strokeStyle='rgba(255,79,163,.9)';cardRR(x,cx,cy,S,S,44);x.stroke();x.shadowBlur=0;
+  let y=cy+S+120;
+  x.fillStyle='#ffffff';fitFont(x,d.s.t,W-140,78,'"M PLUS Rounded 1c",sans-serif','800');x.fillText(d.s.t,W/2,y);
+  const line=d.s.builtin?songLine(d.s):'';
+  if(line){y+=64;x.fillStyle='#d4cef7';fitFont(x,line,W-160,40,'"M PLUS Rounded 1c",sans-serif','400');x.fillText(line,W/2,y)}
+  y+=200;x.shadowColor='rgba(62,230,255,.8)';x.shadowBlur=30;x.fillStyle='#3ee6ff';x.font='170px "DotGothic16",monospace';x.fillText(String(d.score),W/2,y);x.shadowBlur=0;
+  y+=100;
+  if(d.practice){x.fillStyle='#aba7cc';x.font='800 48px "M PLUS Rounded 1c",sans-serif';x.fillText(L('PRACTICE RUN','練習モード','연습 모드'),W/2,y)}
+  else{x.font='96px sans-serif';const stars=[0,1,2].map(i=>i<d.stars);const sw=110;stars.forEach((on,i)=>{x.fillStyle=on?'#ffd166':'rgba(255,255,255,.18)';if(on){x.shadowColor='rgba(255,209,102,.8)';x.shadowBlur=24}x.fillText('★',W/2+(i-1)*sw,y);x.shadowBlur=0})}
+  y+=100;x.fillStyle='#f3f1ff';x.font='700 42px "M PLUS Rounded 1c",sans-serif';
+  x.fillText(`${d.won||d.practice?'':L('MISSED · ','ミス · ','미스 · ')}COMBO ${d.combo}  ·  TILES ${d.tiles}${d.bonus&&d.bonus!==1?'  ·  SPEED ×'+d.bonus:''}`,W/2,y);
+  x.fillStyle='#ff4fa3';x.font='800 44px "M PLUS Rounded 1c",sans-serif';x.fillText(L('Can you beat my score?','このスコア、超えられる？','이 점수, 이길 수 있어?'),W/2,H-210);
+  x.fillStyle='#aba7cc';x.font='400 36px "M PLUS Rounded 1c",sans-serif';x.fillText(L('Made by a 3rd grader & his mom 🎵','小学3年生の息子とママが作ったゲーム 🎵','초3 아들과 엄마가 만든 게임 🎵'),W/2,H-150);
+  x.fillStyle='#3ee6ff';x.font='700 38px "M PLUS Rounded 1c",sans-serif';x.fillText(GAME_URL.replace('https://','').replace(/\/$/,''),W/2,H-90);
+  return new Promise(r=>c.toBlob(r,'image/png'));
+}
+document.getElementById('sharecard').addEventListener('click',async()=>{
+  const d=lastCard,msg=document.getElementById('sharemsg');if(!d) return;
+  msg.textContent=L('Making your card…','カードを作っています…','카드를 만드는 중…');
+  let blob;try{blob=await makeCard(d)}catch(e){msg.textContent=L('Could not make the card.','カードを作れませんでした。','카드를 만들지 못했어요.');return}
+  const file=new File([blob],'tokimeki-score.png',{type:'image/png'});
+  const text=L(`I scored ${d.score} on "${d.s.t}" in Tokimeki Tiles 🎵 ${GAME_URL}`,`ときめきTILESの「${d.s.t}」で${d.score}点！🎵 ${GAME_URL}`,`토키메키 타일 「${d.s.t}」에서 ${d.score}점! 🎵 ${GAME_URL}`);
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text});msg.textContent='';return}catch(e){if(e&&e.name==='AbortError'){msg.textContent='';return}}}
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tokimeki-score.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+  msg.textContent=L('Card image saved. Post it on Stories, TikTok or Threads!','カード画像を保存しました。ストーリーズやTikTok、Threadsに投稿してね！','카드 이미지를 저장했어요. 스토리·틱톡·스레드에 올려 보세요!');
+});
 
 applyLang();
 renderMenu();
