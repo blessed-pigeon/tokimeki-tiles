@@ -209,6 +209,19 @@ h2{text-shadow:0 0 14px rgba(255,79,163,.35)}
 #fever{background:var(--neon-grad);box-shadow:0 0 18px rgba(255,79,163,.6)}
 .hud button{background:rgba(22,20,42,.8);border-color:rgba(255,255,255,.18)}
 .pack{background:linear-gradient(180deg,rgba(155,123,255,.14),rgba(155,123,255,.05)),var(--surface)}
+
+/* bright songs switch the game screen back to the original light look */
+:root:root:root.day{
+  --bg:#f1f2f8; --surface:#ffffff; --ink:#1a1c34; --muted:#5b5f7d; --line:#dcdeeb;
+  --accent:#e2306f; --accent-2:#2477d6; --board:#fafaff; --tile:#1a1c34; --tile-hit:#d8dbec; --gold:#f2a900; --lock:#8b7cf6; --lock-ink:#5646c9; color-scheme:light}
+html.day #score{color:var(--accent);text-shadow:none}
+html.day .hud button{background:var(--surface);border-color:var(--line)}
+html.day .card{background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 50px rgba(10,12,40,.22)}
+html.day .card h3{color:var(--accent);text-shadow:none}
+html.day .card .rs{color:var(--ink);text-shadow:none}
+html.day .card .btn{border-color:var(--ink);background:transparent;color:var(--ink)}
+html.day .card .btn.primary{background:var(--neon-grad);border-color:transparent;color:#fff}
+.byline{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#3ee6ff;text-transform:uppercase}
 #sharecard{width:100%;justify-content:center}
 #sharemsg{font-size:12.5px;color:var(--muted);min-height:1em;margin:0}
 </style>
@@ -299,7 +312,6 @@ h2{text-shadow:0 0 14px rgba(255,79,163,.35)}
 
   <footer class="fbfoot">
     <p data-i18n="foot">Made by a 3rd grader, with songs written by his mom 🎵</p>
-    <a class="fb" href="https://www.threads.com/@blessed_pigeon" target="_blank" rel="noopener" data-i18n="footfb">💬 Played it? Tell us what you think on Threads!</a>
     <details class="savebox">
       <summary data-i18n="svsum">Save code: move your coins and songs to another link or device</summary>
       <p data-i18n="svhelp">Copy your save code here, then paste it into the game on the other link or device and tap Load.</p>
@@ -339,7 +351,6 @@ h2{text-shadow:0 0 14px rgba(255,79,163,.35)}
       </div>
       <button class="btn primary" id="sharecard" type="button" data-i18n="sharecard">📸 Share my score card</button>
       <p id="sharemsg" aria-live="polite"></p>
-      <a class="fb" href="https://www.threads.com/@blessed_pigeon" target="_blank" rel="noopener" data-i18n="resfb">💬 How was it? Tell us on Threads!</a>
     </div>
   </div>
 </div>
@@ -501,6 +512,15 @@ const OUR_GENRE={'포효 (Roar)':'kpop','나의 필름':'kpop','Innocent Face':'
 /* free songs: everything listed up to ZERO GRAVITY CODE. Every other song is locked: [level, price]. Higher levels have denser, faster tiles */
 const OUR_LOCK={'포효 (Roar)':[2,200],'나의 필름':[1,100],'Innocent Face':[1,100],'내일의 나':[1,100],'Light Up':[2,200],'Slow Motion':[3,300],'Last Christmas':[3,300],'Melting Icicle':[2,200],'forefore':[3,300],'Whenever I Call Your Name':[3,300],'Snowy Night Road':[3,300],'lyric':[3,300],'Soda Pop Summer':[1,100],'Marshmallow':[1,100],'ポケットの中の小さなもの':[1,100],'고백 리허설':[1,100],'버스 정류장':[1,100],'폰 내려놔':[2,200],'Candy Cloud Hop':[2,200],'podland':[2,200],'Last night':[3,300],'錆びた剣とマーマレード':[3,300],'灯篭ステップ':[3,300]};
 const LV_GAP=[1,.85,.75,.65],LV_SPEED=[1,1.1,1.2,1.3];
+/* which songs play on the dark concert stage; every other song with a cover plays on the light board.
+   Songs not listed here are sorted automatically by how dark their cover picture is. */
+const ARTIST='Tokimeki Club';
+const SONG_MOOD={'포효 (Roar)':'dark','錆びた剣とマーマレード':'dark','ZERO GRAVITY CODE':'dark','Last night':'dark','スタート!':'dark','Slow Motion':'dark','灯篭ステップ':'dark','Innocent Face':'dark','Light Up':'dark',
+ 'もしもし':'light','Last Christmas':'light','lyric':'light','버스 정류장':'light','forefore':'light','podland':'light','나의 필름':'light','Snowy Night Road':'light','내일의 나':'light','二度目の青春':'light','Soda Pop Summer':'light','ポケットの中の小さなもの':'light','Melting Icicle':'light','笑顔':'light','고백 리허설':'light','Whenever I Call Your Name':'light','Marshmallow':'light','폰 내려놔':'light','Candy Cloud Hop':'light'};
+const moodCache={};
+function coverMood(src){return new Promise(r=>{const i=new Image();i.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');x.drawImage(i,0,0,8,8);const d=x.getImageData(0,0,8,8).data;let L=0;for(let k=0;k<d.length;k+=4)L+=.299*d[k]+.587*d[k+1]+.114*d[k+2];r(L/64<80?'dark':'light')}catch(e){r('dark')}};i.onerror=()=>r('dark');i.src=src})}
+async function moodOf(s){if(!s.builtin||!s.cover) return 'dark';if(SONG_MOOD[s.t]) return SONG_MOOD[s.t];if(!moodCache[s.t]) moodCache[s.t]=await coverMood(s.cover);return moodCache[s.t]}
+function setStage(m){document.documentElement.classList.toggle('day',m==='light');readTokens()}
 /* one-line song intros, shown under each title and on the share card: [English, 日本語, 한국어] */
 const SONG_INFO={
  '二度目の青春':['A second spring of youth, starting again','もう一度の青春、ここから','다시 찾아온 두 번째 청춘'],
@@ -632,7 +652,7 @@ function shopRow(s){
   d.className='song locked'+(s.builtin?' ours':'');d.style.setProperty('--oc',s.oc);
   const obi=document.createElement('div');obi.className='obi';if(s.cover)obi.style.backgroundImage=`url(${s.cover})`;obi.append(Object.assign(document.createElement('span'),{textContent:s.j}));
   const info=document.createElement('div');info.className='info';
-  info.append(Object.assign(document.createElement('div'),{className:'t',textContent:s.t}),
+  info.append(...(s.builtin?[Object.assign(document.createElement('div'),{className:'byline',textContent:ARTIST})]:[]),Object.assign(document.createElement('div'),{className:'t',textContent:s.t}),
     ...(s.builtin&&songLine(s)?[Object.assign(document.createElement('div'),{className:'tl',textContent:songLine(s)})]:[]),
     Object.assign(document.createElement('div'),{className:'j',textContent:s.builtin?L(`🔒 Level ${s.lvl} `,`🔒 レベル${s.lvl} `,`🔒 레벨 ${s.lvl} `)+'★'.repeat(s.lvl):`${L(STYLES[s.style].name,STYLE_JA[s.style],STYLE_KO[s.style])} · ${s.key}`}),
     Object.assign(document.createElement('div'),{className:'m',textContent:s.builtin?fmtTime(s.dur)+L(' · real track',' · 本物の曲',' · 실제 음원'):metaFor(s)}));
@@ -672,7 +692,8 @@ function row(s){
   m.append(rs);
   if(best) m.append(Object.assign(document.createElement('span'),{className:'best',textContent:L(`Best ${best.score}`,`ベスト ${best.score}`,`최고 ${best.score}`)}));
   const tlx=s.builtin?songLine(s):'';
-  if(tlx) info.append(t,Object.assign(document.createElement('div'),{className:'tl',textContent:tlx}),j,m); else info.append(t,j,m);
+  const by=s.builtin?[Object.assign(document.createElement('div'),{className:'byline',textContent:ARTIST})]:[];
+  if(tlx) info.append(...by,t,Object.assign(document.createElement('div'),{className:'tl',textContent:tlx}),j,m); else info.append(...by,t,j,m);
   const go=document.createElement('div'); go.className='go'; go.append(document.createElement('i'));
   b.append(obi,info,go); b.setAttribute('aria-label',`Play ${s.t}`);
   b.addEventListener('click',()=>startSong(s));
@@ -883,6 +904,7 @@ const withBonus=n=>Math.round(n*G.bonus);
 let runId=0;
 async function startSong(s){
   const my=++runId;
+  moodOf(s).then(m=>{if(runId===my) setStage(m)});
   ensureAudio(); stopTrack(0);
   const lvl=s.lvl||0,mult=+selSpeed().value*LV_SPEED[lvl],bonus=+selSpeed().dataset.bonus,gap=+selSpeed().dataset.gap*LV_GAP[lvl];
   menu.hidden=true; game.hidden=false; result.hidden=true; feverEl.hidden=true;
@@ -1316,7 +1338,7 @@ document.addEventListener('visibilitychange',()=>{
     if(G.state==='run') G.state='paused';
   }
 });
-function toMenu(){runId++;const last=G&&G.song;if(G) G.holds.forEach(h=>releaseVoice(h.v));stopTrack(.2);game.hidden=true;result.hidden=true;loadingEl.hidden=true;menu.hidden=false;G=null;cancelAnimationFrame(raf);renderMenu();if(last){const b=[...document.querySelectorAll('button.song')].find(x=>x.getAttribute('aria-label')==='Play '+last.t);if(b)b.focus({preventScroll:false})}}
+function toMenu(){runId++;setStage('dark');const last=G&&G.song;if(G) G.holds.forEach(h=>releaseVoice(h.v));stopTrack(.2);game.hidden=true;result.hidden=true;loadingEl.hidden=true;menu.hidden=false;G=null;cancelAnimationFrame(raf);renderMenu();if(last){const b=[...document.querySelectorAll('button.song')].find(x=>x.getAttribute('aria-label')==='Play '+last.t);if(b)b.focus({preventScroll:false})}}
 document.getElementById('back').addEventListener('click',toMenu);
 document.getElementById('tosongs').addEventListener('click',toMenu);
 document.getElementById('retry').addEventListener('click',()=>startSong(G.song));
@@ -1418,7 +1440,7 @@ async function makeCard(d){
   [[160,'rgba(255,79,163,.42)'],[920,'rgba(62,230,255,.30)'],[540,'rgba(155,123,255,.38)']].forEach(([cx,col])=>{const r=x.createRadialGradient(cx,-40,0,cx,-40,1100);r.addColorStop(0,col);r.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=r;x.fillRect(0,0,W,H)});
   x.textAlign='center';
   x.shadowColor='rgba(255,79,163,.8)';x.shadowBlur=30;x.fillStyle='#ff4fa3';x.font='76px "Dela Gothic One",sans-serif';x.fillText('ときめき TILES',W/2,190);
-  const S=740,cx=(W-S)/2,cy=270;
+  const S=690,cx=(W-S)/2,cy=260;
   let img=null;if(d.s.cover) img=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=d.s.cover});
   x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=50;cardRR(x,cx,cy,S,S,44);x.fillStyle='#16142a';x.fill();x.shadowBlur=0;
   x.save();cardRR(x,cx,cy,S,S,44);x.clip();
@@ -1428,13 +1450,14 @@ async function makeCard(d){
   x.shadowColor='rgba(255,79,163,.9)';x.shadowBlur=26;x.lineWidth=6;x.strokeStyle='rgba(255,79,163,.9)';cardRR(x,cx,cy,S,S,44);x.stroke();x.shadowBlur=0;
   let y=cy+S+120;
   x.fillStyle='#ffffff';fitFont(x,d.s.t,W-140,78,'"M PLUS Rounded 1c",sans-serif','800');x.fillText(d.s.t,W/2,y);
+  if(d.s.builtin){y+=58;x.fillStyle='#3ee6ff';x.font='800 36px "M PLUS Rounded 1c",sans-serif';x.fillText('by '+ARTIST,W/2,y)}
   const line=d.s.builtin?songLine(d.s):'';
   if(line){y+=64;x.fillStyle='#d4cef7';fitFont(x,line,W-160,40,'"M PLUS Rounded 1c",sans-serif','400');x.fillText(line,W/2,y)}
-  y+=200;x.shadowColor='rgba(62,230,255,.8)';x.shadowBlur=30;x.fillStyle='#3ee6ff';x.font='170px "DotGothic16",monospace';x.fillText(String(d.score),W/2,y);x.shadowBlur=0;
+  y+=190;x.shadowColor='rgba(62,230,255,.8)';x.shadowBlur=30;x.fillStyle='#3ee6ff';x.font='170px "DotGothic16",monospace';x.fillText(String(d.score),W/2,y);x.shadowBlur=0;
   y+=100;
   if(d.practice){x.fillStyle='#aba7cc';x.font='800 48px "M PLUS Rounded 1c",sans-serif';x.fillText(L('PRACTICE RUN','練習モード','연습 모드'),W/2,y)}
   else{x.font='96px sans-serif';const stars=[0,1,2].map(i=>i<d.stars);const sw=110;stars.forEach((on,i)=>{x.fillStyle=on?'#ffd166':'rgba(255,255,255,.18)';if(on){x.shadowColor='rgba(255,209,102,.8)';x.shadowBlur=24}x.fillText('★',W/2+(i-1)*sw,y);x.shadowBlur=0})}
-  y+=100;x.fillStyle='#f3f1ff';x.font='700 42px "M PLUS Rounded 1c",sans-serif';
+  y+=95;x.fillStyle='#f3f1ff';x.font='700 42px "M PLUS Rounded 1c",sans-serif';
   x.fillText(`${d.won||d.practice?'':L('MISSED · ','ミス · ','미스 · ')}COMBO ${d.combo}  ·  TILES ${d.tiles}${d.bonus&&d.bonus!==1?'  ·  SPEED ×'+d.bonus:''}`,W/2,y);
   x.fillStyle='#ff4fa3';x.font='800 44px "M PLUS Rounded 1c",sans-serif';x.fillText(L('Can you beat my score?','このスコア、超えられる？','이 점수, 이길 수 있어?'),W/2,H-210);
   x.fillStyle='#aba7cc';x.font='400 36px "M PLUS Rounded 1c",sans-serif';x.fillText(L('Made by a 3rd grader & his mom 🎵','小学3年生の息子とママが作ったゲーム 🎵','초3 아들과 엄마가 만든 게임 🎵'),W/2,H-150);
@@ -1449,7 +1472,7 @@ document.getElementById('sharecard').addEventListener('click',async()=>{
   const text=L(`I scored ${d.score} on "${d.s.t}" in Tokimeki Tiles 🎵 ${GAME_URL}`,`ときめきTILESの「${d.s.t}」で${d.score}点！🎵 ${GAME_URL}`,`토키메키 타일 「${d.s.t}」에서 ${d.score}점! 🎵 ${GAME_URL}`);
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text});msg.textContent='';return}catch(e){if(e&&e.name==='AbortError'){msg.textContent='';return}}}
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tokimeki-score.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
-  msg.textContent=L('Card image saved. Post it on Stories, TikTok or Threads!','カード画像を保存しました。ストーリーズやTikTok、Threadsに投稿してね！','카드 이미지를 저장했어요. 스토리·틱톡·스레드에 올려 보세요!');
+  msg.textContent=L('Card image saved. Post it on your Stories or socials!','カード画像を保存しました。ストーリーズやSNSに投稿してね！','카드 이미지를 저장했어요. 스토리나 SNS에 올려 보세요!');
 });
 
 applyLang();
