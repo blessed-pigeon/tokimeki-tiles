@@ -184,12 +184,6 @@ html.stage .card .rs{color:#3ee6ff;text-shadow:0 0 16px rgba(62,230,255,.45)}
 html.stage #score{color:#ff4fa3;text-shadow:0 0 18px rgba(255,79,163,.6)}
 html.stage #fever{background:var(--neon-grad);box-shadow:0 0 18px rgba(255,79,163,.6)}
 html.stage .hud button{background:rgba(22,20,42,.8);border-color:rgba(255,255,255,.18)}
-/* song list layout: bigger album art, artist name and a one-line intro (original colors) */
-.song{border-radius:16px}
-.song.ours,.song.locked.ours{grid-template-columns:108px minmax(0,1fr) auto;min-height:108px}
-.song.ours .obi{margin:8px;border-radius:12px;box-shadow:0 4px 12px rgba(10,12,40,.18)}
-.info .tl{font-size:12.5px;color:var(--muted);font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.byline{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--accent-2);text-transform:uppercase}
 #sharecard{width:100%;justify-content:center}
 #sharemsg{font-size:12.5px;color:var(--muted);min-height:1em;margin:0}
 </style>
@@ -620,8 +614,7 @@ function shopRow(s){
   d.className='song locked'+(s.builtin?' ours':'');d.style.setProperty('--oc',s.oc);
   const obi=document.createElement('div');obi.className='obi';if(s.cover)obi.style.backgroundImage=`url(${s.cover})`;obi.append(Object.assign(document.createElement('span'),{textContent:s.j}));
   const info=document.createElement('div');info.className='info';
-  info.append(...(s.builtin?[Object.assign(document.createElement('div'),{className:'byline',textContent:ARTIST})]:[]),Object.assign(document.createElement('div'),{className:'t',textContent:s.t}),
-    ...(s.builtin&&songLine(s)?[Object.assign(document.createElement('div'),{className:'tl',textContent:songLine(s)})]:[]),
+  info.append(Object.assign(document.createElement('div'),{className:'t',textContent:s.t}),
     Object.assign(document.createElement('div'),{className:'j',textContent:s.builtin?L(`🔒 Level ${s.lvl} `,`🔒 レベル${s.lvl} `,`🔒 레벨 ${s.lvl} `)+'★'.repeat(s.lvl):`${L(STYLES[s.style].name,STYLE_JA[s.style],STYLE_KO[s.style])} · ${s.key}`}),
     Object.assign(document.createElement('div'),{className:'m',textContent:s.builtin?fmtTime(s.dur)+L(' · real track',' · 本物の曲',' · 실제 음원'):metaFor(s)}));
   const wrap=document.createElement('div');wrap.className='buywrap';
@@ -659,9 +652,7 @@ function row(s){
   rs.setAttribute('aria-label',`${n} of 3 stars`);rs.append('★'.repeat(n),Object.assign(document.createElement('span'),{textContent:'★'.repeat(3-n)}));
   m.append(rs);
   if(best) m.append(Object.assign(document.createElement('span'),{className:'best',textContent:L(`Best ${best.score}`,`ベスト ${best.score}`,`최고 ${best.score}`)}));
-  const tlx=s.builtin?songLine(s):'';
-  const by=s.builtin?[Object.assign(document.createElement('div'),{className:'byline',textContent:ARTIST})]:[];
-  if(tlx) info.append(...by,t,Object.assign(document.createElement('div'),{className:'tl',textContent:tlx}),j,m); else info.append(...by,t,j,m);
+  info.append(t,j,m);
   const go=document.createElement('div'); go.className='go'; go.append(document.createElement('i'));
   b.append(obi,info,go); b.setAttribute('aria-label',`Play ${s.t}`);
   b.addEventListener('click',()=>startSong(s));
